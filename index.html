@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surf &amp; Turf Friendmas 🎄🍻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #082930;
+            --ocean-teal: #0f4c5c;
+            --pine-green: #184e3b;
+            --festive-red: #c92a2a;
+            --festive-red-dark: #a61e1e;
+            --warm-gold: #e09f3e;
+            --cream-card: #fffcf7;
+            --ink: #172a2e;
+            --muted: #52676b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 18% 20%, rgba(224, 159, 62, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 80%, rgba(201, 42, 42, 0.22), transparent 45%),
+                linear-gradient(140deg, var(--ocean-deep) 0%, var(--ocean-teal) 50%, var(--pine-green) 100%);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 1.25rem;
+            overflow: hidden;
+            text-align: center;
+            color: var(--ink);
+            position: relative;
+        }
+
+        .card {
+            background: var(--cream-card);
+            padding: 2.2rem 1.85rem 2rem;
+            border-radius: 26px;
+            box-shadow:
+                0 24px 60px rgba(4, 20, 24, 0.42),
+                0 0 0 1px rgba(224, 159, 62, 0.32);
+            z-index: 10;
+            max-width: 440px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: cardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 7px;
+            background: linear-gradient(90deg, var(--festive-red), var(--warm-gold), var(--ocean-teal), var(--pine-green));
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .emblem {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(15, 76, 92, 0.1), rgba(224, 159, 62, 0.18));
+            border: 1px solid rgba(224, 159, 62, 0.35);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--festive-red);
+            background: rgba(201, 42, 42, 0.09);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            color: var(--ocean-deep);
+            font-size: 1.85rem;
+            line-height: 1.15;
+            margin: 0 0 0.7rem;
+            letter-spacing: -0.01em;
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: 0.98rem;
+            line-height: 1.5;
+            margin: 0 auto 1.35rem;
+            max-width: 34ch;
+        }
+
+        .details-box {
+            background: linear-gradient(180deg, rgba(15, 76, 92, 0.05), rgba(24, 78, 59, 0.05));
+            border: 1px solid rgba(15, 76, 92, 0.14);
+            border-radius: 16px;
+            padding: 0.95rem 1.1rem;
+            margin-bottom: 1.15rem;
+            text-align: left;
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.96rem;
+        }
+
+        .detail-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(8, 41, 48, 0.08);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .detail-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            display: block;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .question {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--pine-green);
+            margin: 0.25rem 0 0.2rem;
+        }
+
+        .sub-note {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0 0 1rem;
+        }
+
+        .btn-container {
+            min-height: 76px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+
+        button {
+            padding: 13px 28px;
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 700;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            z-index: 20;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, var(--festive-red), #e03131);
+            color: white;
+            box-shadow: 0 8px 20px rgba(201, 42, 42, 0.32);
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 24px rgba(201, 42, 42, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.98);
+        }
+
+        #noBtn {
+            background-color: #6c7a7d;
+            color: white;
+            box-shadow: 0 6px 14px rgba(23, 42, 46, 0.18);
+            transition: left 0.15s ease-out, top 0.15s ease-out, transform 0.15s ease-out;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            white-space: nowrap;
+        }
+
+        #noBtn.escaping {
+            position: fixed;
+            z-index: 999;
+        }
+
+        .decor {
+            position: fixed;
+            bottom: -40px;
+            font-size: 22px;
+            animation: floatUp linear forwards;
+            opacity: 0.75;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(320deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            z-index: 50;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .success-title {
+            color: var(--pine-green);
+            margin-top: 0.2rem;
+        }
+
+        .see-you {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--festive-red);
+            margin: 0.75rem 0 0;
+        }
+
+        .name-followup {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(15, 76, 92, 0.2);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .name-followup input {
+            flex: 1;
+            min-width: 0;
+            padding: 0.6rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(15, 76, 92, 0.25);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .name-followup input:focus {
+            border-color: var(--ocean-teal);
+        }
+
+        .name-followup button {
+            padding: 0.6rem 1rem;
+            font-size: 0.86rem;
+            background: var(--ocean-teal);
+            color: white;
+            box-shadow: none;
+        }
+
+        .name-sent {
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--pine-green);
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                padding: 1.8rem 1.3rem 1.6rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="mainCard">
+        <div class="emblem" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 6L43 24H37L46 39H18L27 24H21L32 6Z" fill="#184E3B"/>
+                <path d="M32 6L43 24H37L46 39H32V6Z" fill="#236B52"/>
+                <circle cx="32" cy="5.5" r="3" fill="#E09F3E"/>
+                <circle cx="28" cy="21" r="2.2" fill="#C92A2A"/>
+                <circle cx="36" cy="30" r="2.2" fill="#E09F3E"/>
+                <circle cx="25" cy="33" r="2.2" fill="#FFF8EC"/>
+                <path d="M10 47C15 43 20 43 25 47C30 51 35 51 40 47C45 43 50 43 54 47" stroke="#0F4C5C" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M12 54C17 50 22 50 27 54C32 58 37 58 42 54C47 50 51 50 54 53" stroke="#2D8A9E" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <span class="badge" id="inviteBadge">You're Invited</span>
+        <h1>SURF &amp; TURF FRIENDMAS</h1>
+        <p class="tagline">A little bit of land, a little bit of sea, and a whole lot of good company!</p>
+
+        <div class="details-box">
+            <div class="detail-row">
+                <span class="detail-icon">📅</span>
+                <div>
+                    <span class="detail-label">Date</span>
+                    <span class="detail-value">17 December 2026</span>
+                </div>
+            </div>
+            <div class="detail-row">
+                <span class="detail-icon">📍</span>
+                <div>
+                    <span class="detail-label">Location</span>
+                    <span class="detail-value">Mab’s House</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="question" id="questionText">Are you coming to celebrate with us?</p>
+        <p class="sub-note">See you there!! 🍻</p>
+
+        <div class="btn-container" id="btnContainer">
+            <button id="yesBtn" onclick="accepted()">Yes, I'm in! 🍻</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Optional URL personalization (?name=...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = (urlParams.get('name') || '').trim();
+
+        if (guestName) {
+            document.getElementById('inviteBadge').textContent = `Special Invite for ${guestName}`;
+            document.getElementById('questionText').textContent = `${guestName}, are you coming to celebrate with us?`;
+        }
+
+        // 2. Runaway "No" Button (Mobile & Desktop)
+        const noBtn = document.getElementById('noBtn');
+        const noLabels = ['No', 'Nice try 😅', 'Nope!', 'Can’t catch me', 'Wrong button!'];
+        let escapeCount = 0;
+
+        function moveButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            if (!noBtn.classList.contains('escaping')) {
+                noBtn.classList.add('escaping');
+                document.body.appendChild(noBtn);
+            }
+
+            escapeCount += 1;
+            noBtn.textContent = noLabels[Math.min(escapeCount, noLabels.length - 1)];
+
+            const padding = 20;
+            const viewWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+            const viewHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+            const btnWidth = noBtn.offsetWidth || 100;
+            const btnHeight = noBtn.offsetHeight || 46;
+
+            const minX = padding;
+            const minY = padding;
+            const maxX = Math.max(minX, viewWidth - btnWidth - padding);
+            const maxY = Math.max(minY, viewHeight - btnHeight - padding);
+
+            const currentRect = noBtn.getBoundingClientRect();
+            const yesRect = document.getElementById('yesBtn')?.getBoundingClientRect();
+
+            let randomX = minX;
+            let randomY = minY;
+
+            // Pick a spot away from the current cursor/button and not overlapping the Yes button
+            for (let attempt = 0; attempt < 15; attempt++) {
+                const candidateX = Math.floor(minX + Math.random() * (maxX - minX + 1));
+                const candidateY = Math.floor(minY + Math.random() * (maxY - minY + 1));
+
+                const movedFarEnough =
+                    Math.hypot(candidateX - currentRect.left, candidateY - currentRect.top) > 85;
+
+                const overlapsYes = yesRect &&
+                    candidateX < yesRect.right + 16 &&
+                    candidateX + btnWidth > yesRect.left - 16 &&
+                    candidateY < yesRect.bottom + 16 &&
+                    candidateY + btnHeight > yesRect.top - 16;
+
+                randomX = candidateX;
+                randomY = candidateY;
+
+                if (movedFarEnough && !overlapsYes) {
+                    break;
+                }
+            }
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        noBtn.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'touch') {
+                moveButton(e);
+            }
+        });
+        noBtn.addEventListener('touchstart', moveButton, { passive: false });
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('focus', moveButton);
+
+        window.addEventListener('resize', () => {
+            if (noBtn.classList.contains('escaping') && noBtn.style.display !== 'none') {
+                moveButton();
+            }
+        });
+
+        // 3. RSVP Notification & Celebration View
+        const accessKey = "2d29ab90-fcb1-4910-801b-2d0cfc8acf6c";
+
+        function sendNotification(message) {
+            if (!accessKey) return Promise.resolve();
+            return fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    access_key: accessKey,
+                    subject: "SURF & TURF FRIENDMAS RSVP",
+                    message
+                })
+            }).catch((err) => console.log(err));
+        }
+
+        function launchConfetti() {
+            const colors = ['#c92a2a', '#e09f3e', '#0f4c5c', '#184e3b', '#fffcf7', '#ff8787'];
+            for (let i = 0; i < 48; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.width = `${Math.random() * 6 + 6}px`;
+                piece.style.height = `${Math.random() * 8 + 6}px`;
+                piece.style.animationDuration = `${Math.random() * 1.8 + 1.8}s`;
+                piece.style.animationDelay = `${Math.random() * 0.35}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 4200);
+            }
+        }
+
+        function accepted() {
+            const who = guestName || "A friend";
+            sendNotification(`${who} just said YES to Surf & Turf Friendmas (17 Dec 2026 @ Mab's House)! 🍻`);
+
+            noBtn.style.display = 'none';
+            noBtn.remove();
+            launchConfetti();
+
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div class="emblem" aria-hidden="true">
+                    <span style="font-size: 2.5rem;">🥳</span>
+                </div>
+                <span class="badge">RSVP Confirmed</span>
+                <h1 class="success-title" id="successHeading"></h1>
+                <p class="tagline">Surf, turf, good vibes, and festive cheer await. Get ready for an unforgettable night!</p>
+                <div class="details-box">
+                    <div class="detail-row">
+                        <span class="detail-icon">📅</span>
+                        <div>
+                            <span class="detail-label">Date</span>
+                            <span class="detail-value">17 December 2026</span>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-icon">📍</span>
+                        <div>
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Mab’s House</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="see-you">See you there!! 🍻</p>
+                <div id="followupWrap"></div>
+            `;
+
+            document.getElementById('successHeading').textContent = guestName
+                ? `Yay, ${guestName}! You're in! 🎉`
+                : `Yay! I knew you'd say yes! 🎉`;
+
+            if (!guestName) {
+                const wrap = document.getElementById('followupWrap');
+                wrap.innerHTML = `
+                    <form class="name-followup" id="nameForm">
+                        <input type="text" id="guestInput" placeholder="Drop your name for Mab (optional)" maxlength="50" />
+                        <button type="submit">Send</button>
+                    </form>
+                `;
+                document.getElementById('nameForm').addEventListener('submit', (ev) => {
+                    ev.preventDefault();
+                    const typed = document.getElementById('guestInput').value.trim();
+                    if (!typed) return;
+                    sendNotification(`${typed} confirmed their name for Surf & Turf Friendmas! 🍻`);
+                    wrap.innerHTML = `<p class="name-sent" id="sentMsg"></p>`;
+                    document.getElementById('sentMsg').textContent = `Got it, ${typed}! Mab has your name. 🎄`;
+                });
+            }
+        }
+
+        // 4. Floating Surf & Turf Friendmas Background Decor
+        const decorItems = ['🎄', '🦞', '🥩', '🌊', '🍻', '✨', '🥂'];
+        function createDecor() {
+            const item = document.createElement('div');
+            item.classList.add('decor');
+            item.textContent = decorItems[Math.floor(Math.random() * decorItems.length)];
+            item.style.left = `${Math.random() * 100}vw`;
+            const duration = Math.random() * 4 + 4;
+            item.style.animationDuration = `${duration}s`;
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+        setInterval(createDecor, 420);
+    </script>
+</body>
+</html>
