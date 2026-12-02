@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Surf &amp; Turf Friendmas RSVPs 🎄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #082930;
+            --ocean-teal: #0f4c5c;
+            --pine-green: #184e3b;
+            --festive-red: #c92a2a;
+            --warm-gold: #e09f3e;
+            --cream-card: #fffcf7;
+            --ink: #172a2e;
+            --muted: #52676b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(140deg, var(--ocean-deep) 0%, var(--ocean-teal) 55%, var(--pine-green) 100%);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            color: var(--ink);
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: var(--cream-card);
+            border-radius: 24px;
+            padding: 1.75rem;
+            box-shadow: 0 24px 60px rgba(4, 20, 24, 0.4), 0 0 0 1px rgba(224, 159, 62, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--festive-red), var(--warm-gold), var(--ocean-teal), var(--pine-green));
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.65rem;
+            margin: 0 0 0.2rem;
+            color: var(--ocean-deep);
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        button, .link-btn {
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 0.6rem 1.05rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-primary {
+            background: var(--ocean-teal);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(15, 76, 92, 0.1);
+            color: var(--ocean-deep);
+        }
+
+        .btn-danger-sm {
+            background: rgba(201, 42, 42, 0.1);
+            color: var(--festive-red);
+            padding: 0.32rem 0.68rem;
+            font-size: 0.78rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .stat-card {
+            background: rgba(15, 76, 92, 0.06);
+            border: 1px solid rgba(15, 76, 92, 0.14);
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--pine-green);
+            margin-top: 0.15rem;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.68rem 0.95rem;
+            border-radius: 12px;
+            border: 1.5px solid rgba(15, 76, 92, 0.2);
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--ocean-teal);
+        }
+
+        .notice {
+            background: rgba(224, 159, 62, 0.15);
+            border: 1px solid rgba(224, 159, 62, 0.45);
+            color: #6b4509;
+            border-radius: 14px;
+            padding: 0.95rem 1.05rem;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 1rem;
+        }
+
+        .notice.error {
+            background: rgba(201, 42, 42, 0.1);
+            border-color: rgba(201, 42, 42, 0.35);
+            color: #841818;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid rgba(15, 76, 92, 0.14);
+            border-radius: 16px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: rgba(15, 76, 92, 0.06);
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.8rem 1rem;
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-top: 1px solid rgba(15, 76, 92, 0.1);
+            vertical-align: middle;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.2rem 1rem;
+            color: var(--muted);
+        }
+
+        .auth-gate {
+            max-width: 390px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .auth-fields {
+            display: grid;
+            gap: 0.7rem;
+            margin: 1rem 0;
+        }
+
+        .auth-fields input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1.5px solid rgba(15, 76, 92, 0.22);
+            font-family: inherit;
+            font-size: 0.96rem;
+            outline: none;
+        }
+
+        .auth-fields input:focus {
+            border-color: var(--ocean-teal);
+        }
+
+        .auth-err {
+            color: var(--festive-red);
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin: 0.85rem 0 0;
+            min-height: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="panel" id="appPanel"></div>
+    </div>
+
+    <script src="../config.js?v=2"></script>
+    <script>
+        const config = window.FRIENDMAS_CONFIG || {};
+        const SUPABASE_URL = (config.SUPABASE_URL || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+        const SUPABASE_ANON_KEY = (config.SUPABASE_ANON_KEY || '').trim();
+        const TOKEN_STORAGE_KEY = 'friendmas_supabase_token';
+        const panel = document.getElementById('appPanel');
+
+        let allRsvps = [];
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatTime(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return iso;
+            return d.toLocaleString(undefined, {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function isConfigured() {
+            return Boolean(
+                SUPABASE_URL &&
+                SUPABASE_ANON_KEY &&
+                !SUPABASE_URL.includes('PASTE_YOUR') &&
+                !SUPABASE_ANON_KEY.includes('PASTE_YOUR')
+            );
+        }
+
+        async function signInWithSupabase(email, password) {
+            const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_ANON_KEY
+                },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.access_token) {
+                throw new Error(data.error_description || data.msg || 'Invalid email or password');
+            }
+            return data.access_token;
+        }
+
+        async function fetchProtectedRsvps(accessToken) {
+            const res = await fetch(
+                `${SUPABASE_URL}/rest/v1/rsvps?select=id,created_at,name,note,source&order=created_at.desc`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                }
+            );
+            if (res.status === 401 || res.status === 403) {
+                throw new Error('Unauthorized');
+            }
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message || 'Could not load RSVPs');
+            }
+            return Array.isArray(data) ? data : [];
+        }
+
+        async function deleteRsvp(id, accessToken) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rsvps?id=eq.${encodeURIComponent(id)}`, {
+                method: 'DELETE',
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${accessToken}`
+                }
+            });
+            if (res.status === 401 || res.status === 403) {
+                throw new Error('Unauthorized');
+            }
+            if (!res.ok) {
+                throw new Error('Could not delete RSVP');
+            }
+        }
+
+        function renderLoginScreen(message = '') {
+            const configured = isConfigured();
+            panel.innerHTML = `
+                <div class="auth-gate">
+                    <h1>Admin Sign In 🔒</h1>
+                    <p class="subtitle">Sign in with your Supabase admin account to view guest RSVPs.</p>
+                    ${configured ? '' : `
+                        <div class="notice" style="margin-top:1rem;text-align:left;">
+                            <strong>Supabase not connected yet:</strong> Paste your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> into <code>config.js</code>, and run <code>supabase-setup.sql</code> in Supabase SQL Editor.
+                        </div>
+                    `}
+                    <form id="loginForm">
+                        <div class="auth-fields">
+                            <input type="email" id="emailInput" placeholder="Admin email" autocomplete="email" required ${configured ? '' : 'disabled'} />
+                            <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password" required ${configured ? '' : 'disabled'} />
+                        </div>
+                        <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+                            <a class="link-btn btn-secondary" href="../">← Back to Invite</a>
+                            <button type="submit" class="btn-primary" id="loginBtn" ${configured ? '' : 'disabled'}>Sign In</button>
+                        </div>
+                    </form>
+                    <p class="auth-err" id="authErr">${escapeHtml(message)}</p>
+                </div>
+            `;
+
+            if (!configured) return;
+
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('emailInput').value.trim();
+                const password = document.getElementById('passwordInput').value;
+                const errEl = document.getElementById('authErr');
+                const loginBtn = document.getElementById('loginBtn');
+
+                errEl.textContent = '';
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Signing in...';
+
+                try {
+                    const token = await signInWithSupabase(email, password);
+                    allRsvps = await fetchProtectedRsvps(token);
+                    sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+                    renderDashboard();
+                } catch (err) {
+                    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+                    errEl.textContent = err.message || 'Sign in failed.';
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Sign In';
+                }
+            });
+        }
+
+        function renderDashboard() {
+            panel.innerHTML = `
+                <div class="header">
+                    <div>
+                        <h1>Surf &amp; Turf Friendmas — RSVPs 🍻</h1>
+                        <p class="subtitle">17 December 2026 · Mab’s House</p>
+                    </div>
+                    <div class="actions">
+                        <a class="link-btn btn-secondary" href="../">← Invite</a>
+                        <button class="btn-secondary" id="exportBtn">Export CSV</button>
+                        <button class="btn-secondary" id="lockBtn">Sign Out 🔒</button>
+                        <button class="btn-primary" id="refreshBtn">Refresh</button>
+                    </div>
+                </div>
+
+                <div id="statusArea"></div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Confirmed Guests</div>
+                        <div class="stat-value" id="totalCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Expected Catering Pool</div>
+                        <div class="stat-value" id="poolAmount">R0</div>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="searchInput" class="search-input" placeholder="Search by guest name..." />
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Source</th>
+                                <th>RSVP Time</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="rsvpBody"></tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('refreshBtn').addEventListener('click', refreshRsvps);
+            document.getElementById('exportBtn').addEventListener('click', exportCsv);
+            document.getElementById('lockBtn').addEventListener('click', () => {
+                sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+                allRsvps = [];
+                renderLoginScreen();
+            });
+            document.getElementById('searchInput').addEventListener('input', renderRows);
+            renderRows();
+        }
+
+        function renderRows() {
+            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const filtered = allRsvps.filter((item) => {
+                if (!query) return true;
+                return (
+                    (item.name || '').toLowerCase().includes(query) ||
+                    (item.note || '').toLowerCase().includes(query)
+                );
+            });
+
+            document.getElementById('totalCount').textContent = String(allRsvps.length);
+            document.getElementById('poolAmount').textContent = `R${allRsvps.length * 200}`;
+
+            const tbody = document.getElementById('rsvpBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${
+                    allRsvps.length === 0 ? 'No RSVPs yet.' : 'No matching guests found.'
+                }</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered
+                .map((item, idx) => `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${escapeHtml(item.name || 'Anonymous')}</strong></td>
+                        <td>${escapeHtml(item.source || 'open-link')}</td>
+                        <td>${escapeHtml(formatTime(item.created_at))}</td>
+                        <td style="text-align:right;">
+                            <button class="btn-danger-sm" data-delete-id="${escapeHtml(String(item.id))}">Remove</button>
+                        </td>
+                    </tr>
+                `)
+                .join('');
+
+            tbody.querySelectorAll('[data-delete-id]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-delete-id');
+                    const token = sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
+                    btn.disabled = true;
+                    try {
+                        await deleteRsvp(id, token);
+                        allRsvps = allRsvps.filter((r) => String(r.id) !== String(id));
+                        renderRows();
+                    } catch (err) {
+                        if (err.message === 'Unauthorized') {
+                            sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+                            renderLoginScreen('Session expired. Please sign in again.');
+                            return;
+                        }
+                        btn.disabled = false;
+                        document.getElementById('statusArea').innerHTML = `
+                            <div class="notice error">${escapeHtml(err.message || 'Could not remove RSVP.')}</div>
+                        `;
+                    }
+                });
+            });
+        }
+
+        async function refreshRsvps() {
+            const token = sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
+            const statusArea = document.getElementById('statusArea');
+            const tbody = document.getElementById('rsvpBody');
+            statusArea.innerHTML = '';
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Refreshing RSVPs...</td></tr>`;
+
+            try {
+                allRsvps = await fetchProtectedRsvps(token);
+                renderRows();
+            } catch (err) {
+                if (err.message === 'Unauthorized') {
+                    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+                    renderLoginScreen('Session expired. Please sign in again.');
+                    return;
+                }
+                statusArea.innerHTML = `
+                    <div class="notice error">
+                        <strong>Could not load RSVPs:</strong> ${escapeHtml(err.message || String(err))}
+                    </div>
+                `;
+                renderRows();
+            }
+        }
+
+        function exportCsv() {
+            if (!allRsvps.length) return;
+            const header = ['Name', 'Source', 'Timestamp'];
+            const lines = [header.join(',')];
+            for (const row of allRsvps) {
+                const cols = [row.name, row.source, row.created_at].map((val) =>
+                    `"${String(val || '').replace(/"/g, '""')}"`
+                );
+                lines.push(cols.join(','));
+            }
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'friendmas-rsvps.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function init() {
+            const savedToken = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+            if (!isConfigured() || !savedToken) {
+                renderLoginScreen();
+                return;
+            }
+            panel.innerHTML = `<div class="empty-state">Verifying session...</div>`;
+            try {
+                allRsvps = await fetchProtectedRsvps(savedToken);
+                renderDashboard();
+            } catch (err) {
+                sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+                renderLoginScreen(err.message === 'Unauthorized' ? 'Session expired. Please sign in again.' : '');
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

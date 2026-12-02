@@ -36,7 +36,7 @@
             min-height: 100vh;
             min-height: 100dvh;
             margin: 0;
-            padding: 1.25rem;
+            padding: 1rem;
             overflow: hidden;
             text-align: center;
             color: var(--ink);
@@ -45,7 +45,7 @@
 
         .card {
             background: var(--cream-card);
-            padding: 2.2rem 1.85rem 2rem;
+            padding: 1.9rem 1.75rem 1.7rem;
             border-radius: 26px;
             box-shadow:
                 0 24px 60px rgba(4, 20, 24, 0.42),
@@ -79,45 +79,52 @@
             }
         }
 
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
         .emblem {
-            width: 84px;
-            height: 84px;
-            margin: 0 auto 0.9rem;
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 0.75rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 22px;
+            border-radius: 20px;
             background: linear-gradient(135deg, rgba(15, 76, 92, 0.1), rgba(224, 159, 62, 0.18));
             border: 1px solid rgba(224, 159, 62, 0.35);
         }
 
         .badge {
             display: inline-block;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--festive-red);
             background: rgba(201, 42, 42, 0.09);
-            padding: 0.35rem 0.85rem;
+            padding: 0.32rem 0.8rem;
             border-radius: 999px;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
         }
 
         h1 {
             font-family: 'Fraunces', Georgia, serif;
             color: var(--ocean-deep);
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             line-height: 1.15;
-            margin: 0 0 0.7rem;
+            margin: 0 0 0.55rem;
             letter-spacing: -0.01em;
         }
 
         .tagline {
             color: var(--muted);
-            font-size: 0.98rem;
-            line-height: 1.5;
-            margin: 0 auto 1.35rem;
+            font-size: 0.94rem;
+            line-height: 1.45;
+            margin: 0 auto 1.1rem;
             max-width: 34ch;
         }
 
@@ -125,35 +132,35 @@
             background: linear-gradient(180deg, rgba(15, 76, 92, 0.05), rgba(24, 78, 59, 0.05));
             border: 1px solid rgba(15, 76, 92, 0.14);
             border-radius: 16px;
-            padding: 0.95rem 1.1rem;
-            margin-bottom: 1.15rem;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1rem;
             text-align: left;
             display: grid;
-            gap: 0.65rem;
+            gap: 0.55rem;
         }
 
         .detail-row {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 0.96rem;
+            gap: 0.7rem;
+            font-size: 0.94rem;
         }
 
         .detail-icon {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 10px;
             background: white;
             box-shadow: 0 2px 8px rgba(8, 41, 48, 0.08);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
+            font-size: 1rem;
             flex-shrink: 0;
         }
 
         .detail-label {
-            font-size: 0.74rem;
+            font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
@@ -167,20 +174,64 @@
         }
 
         .question {
-            font-size: 1.06rem;
+            font-size: 1.02rem;
             font-weight: 700;
             color: var(--pine-green);
-            margin: 0.25rem 0 0.2rem;
+            margin: 0.15rem 0 0.15rem;
         }
 
         .sub-note {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: var(--muted);
-            margin: 0 0 1rem;
+            margin: 0 0 0.85rem;
+        }
+
+        .rsvp-fields {
+            display: grid;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+            text-align: left;
+        }
+
+        .rsvp-fields input {
+            width: 100%;
+            padding: 0.72rem 0.95rem;
+            border-radius: 12px;
+            border: 1.5px solid rgba(15, 76, 92, 0.2);
+            background: #ffffff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.93rem;
+            outline: none;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .rsvp-fields input:focus {
+            border-color: var(--ocean-teal);
+            box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+        }
+
+        .rsvp-fields input.input-error {
+            border-color: var(--festive-red);
+            box-shadow: 0 0 0 3px rgba(201, 42, 42, 0.14);
+            animation: shake 0.32s ease;
+        }
+
+        .field-error {
+            color: var(--festive-red);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin: -0.25rem 0 0.55rem;
+            min-height: 1.1em;
+            display: none;
+        }
+
+        .field-error.visible {
+            display: block;
         }
 
         .btn-container {
-            min-height: 76px;
+            min-height: 64px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -189,9 +240,9 @@
         }
 
         button {
-            padding: 13px 28px;
+            padding: 13px 26px;
             font-family: inherit;
-            font-size: 1.02rem;
+            font-size: 1rem;
             font-weight: 700;
             border-radius: 999px;
             border: none;
@@ -289,8 +340,15 @@
             margin: 0.75rem 0 0;
         }
 
+        .guest-summary {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0.5rem 0 0;
+            font-weight: 600;
+        }
+
         .name-followup {
-            margin-top: 1.25rem;
+            margin-top: 1.15rem;
             padding-top: 1rem;
             border-top: 1px dashed rgba(15, 76, 92, 0.2);
             display: flex;
@@ -301,21 +359,23 @@
         .name-followup input {
             flex: 1;
             min-width: 0;
-            padding: 0.6rem 0.85rem;
+            padding: 0.65rem 0.9rem;
             border-radius: 999px;
-            border: 1px solid rgba(15, 76, 92, 0.25);
+            border: 1.5px solid rgba(15, 76, 92, 0.22);
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            color: var(--ink);
             outline: none;
         }
 
         .name-followup input:focus {
             border-color: var(--ocean-teal);
+            box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
         }
 
         .name-followup button {
-            padding: 0.6rem 1rem;
-            font-size: 0.86rem;
+            padding: 0.65rem 1.15rem;
+            font-size: 0.9rem;
             background: var(--ocean-teal);
             color: white;
             box-shadow: none;
@@ -323,18 +383,18 @@
 
         .name-sent {
             margin-top: 0.9rem;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--pine-green);
         }
 
         @media (max-width: 420px) {
             .card {
-                padding: 1.8rem 1.3rem 1.6rem;
+                padding: 1.55rem 1.2rem 1.4rem;
             }
 
             h1 {
-                font-size: 1.6rem;
+                font-size: 1.55rem;
             }
         }
     </style>
@@ -342,7 +402,7 @@
 <body>
     <div class="card" id="mainCard">
         <div class="emblem" aria-hidden="true">
-            <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M32 6L43 24H37L46 39H18L27 24H21L32 6Z" fill="#184E3B"/>
                 <path d="M32 6L43 24H37L46 39H32V6Z" fill="#236B52"/>
                 <circle cx="32" cy="5.5" r="3" fill="#E09F3E"/>
@@ -373,6 +433,13 @@
                     <span class="detail-value">Mab’s House</span>
                 </div>
             </div>
+            <div class="detail-row">
+                <span class="detail-icon">🍽️</span>
+                <div>
+                    <span class="detail-label">Contribution</span>
+                    <span class="detail-value">R200 per person towards the day’s catering.</span>
+                </div>
+            </div>
         </div>
 
         <p class="question" id="questionText">Are you coming to celebrate with us?</p>
@@ -384,14 +451,19 @@
         </div>
     </div>
 
+    <script src="./config.js?v=2"></script>
     <script>
+        const cfg = window.FRIENDMAS_CONFIG || {};
+        const SUPABASE_URL = (cfg.SUPABASE_URL || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+        const SUPABASE_ANON_KEY = (cfg.SUPABASE_ANON_KEY || "").trim();
+
         // 1. Optional URL personalization (?name=...)
         const urlParams = new URLSearchParams(window.location.search);
-        const guestName = (urlParams.get('name') || '').trim();
+        const urlGuestName = (urlParams.get('name') || '').trim();
 
-        if (guestName) {
-            document.getElementById('inviteBadge').textContent = `Special Invite for ${guestName}`;
-            document.getElementById('questionText').textContent = `${guestName}, are you coming to celebrate with us?`;
+        if (urlGuestName) {
+            document.getElementById('inviteBadge').textContent = `Special Invite for ${urlGuestName}`;
+            document.getElementById('questionText').textContent = `${urlGuestName}, are you coming to celebrate with us?`;
         }
 
         // 2. Runaway "No" Button (Mobile & Desktop)
@@ -431,7 +503,6 @@
             let randomX = minX;
             let randomY = minY;
 
-            // Pick a spot away from the current cursor/button and not overlapping the Yes button
             for (let attempt = 0; attempt < 15; attempt++) {
                 const candidateX = Math.floor(minX + Math.random() * (maxX - minX + 1));
                 const candidateY = Math.floor(minY + Math.random() * (maxY - minY + 1));
@@ -472,20 +543,38 @@
             }
         });
 
-        // 3. RSVP Notification & Celebration View
-        const accessKey = "2d29ab90-fcb1-4910-801b-2d0cfc8acf6c";
-
-        function sendNotification(message) {
-            if (!accessKey) return Promise.resolve();
-            return fetch('https://api.web3forms.com/submit', {
+        // 3. Supabase RSVP Submission
+        async function saveRsvpToSupabase(payload) {
+            if (
+                !SUPABASE_URL ||
+                !SUPABASE_ANON_KEY ||
+                SUPABASE_URL.includes('PASTE_YOUR') ||
+                SUPABASE_ANON_KEY.includes('PASTE_YOUR')
+            ) {
+                return { skipped: true };
+            }
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rsvps`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    access_key: accessKey,
-                    subject: "SURF & TURF FRIENDMAS RSVP",
-                    message
-                })
-            }).catch((err) => console.log(err));
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                    'Prefer': 'return=minimal'
+                },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                let errMsg = `Could not save RSVP (${res.status})`;
+                try {
+                    const errBody = await res.json();
+                    if (errBody && errBody.message) {
+                        errMsg = errBody.message;
+                    }
+                } catch (_) {}
+                console.error('Supabase RSVP error:', errMsg);
+                throw new Error(errMsg);
+            }
+            return { ok: true };
         }
 
         function launchConfetti() {
@@ -505,8 +594,13 @@
         }
 
         function accepted() {
-            const who = guestName || "A friend";
-            sendNotification(`${who} just said YES to Surf & Turf Friendmas (17 Dec 2026 @ Mab's House)! 🍻`);
+            if (urlGuestName) {
+                saveRsvpToSupabase({
+                    name: urlGuestName,
+                    note: '',
+                    source: 'personalized-link'
+                }).catch((err) => console.log('Supabase RSVP error:', err));
+            }
 
             noBtn.style.display = 'none';
             noBtn.remove();
@@ -515,7 +609,7 @@
             const card = document.getElementById('mainCard');
             card.innerHTML = `
                 <div class="emblem" aria-hidden="true">
-                    <span style="font-size: 2.5rem;">🥳</span>
+                    <span style="font-size: 2.35rem;">🥳</span>
                 </div>
                 <span class="badge">RSVP Confirmed</span>
                 <h1 class="success-title" id="successHeading"></h1>
@@ -540,25 +634,46 @@
                 <div id="followupWrap"></div>
             `;
 
-            document.getElementById('successHeading').textContent = guestName
-                ? `Yay, ${guestName}! You're in! 🎉`
+            document.getElementById('successHeading').textContent = urlGuestName
+                ? `Yay, ${urlGuestName}! You're in! 🎉`
                 : `Yay! I knew you'd say yes! 🎉`;
 
-            if (!guestName) {
+            if (!urlGuestName) {
                 const wrap = document.getElementById('followupWrap');
                 wrap.innerHTML = `
                     <form class="name-followup" id="nameForm">
-                        <input type="text" id="guestInput" placeholder="Drop your name for Mab (optional)" maxlength="50" />
-                        <button type="submit">Send</button>
+                        <input type="text" id="guestInput" placeholder="Drop your name for Mab" maxlength="50" required />
+                        <button type="submit" id="sendNameBtn">Send</button>
                     </form>
+                    <p id="saveStatus" style="font-size:0.84rem;color:#c92a2a;margin:0.55rem 0 0;"></p>
                 `;
-                document.getElementById('nameForm').addEventListener('submit', (ev) => {
+                document.getElementById('nameForm').addEventListener('submit', async (ev) => {
                     ev.preventDefault();
-                    const typed = document.getElementById('guestInput').value.trim();
+                    const inputEl = document.getElementById('guestInput');
+                    const sendBtn = document.getElementById('sendNameBtn');
+                    const statusEl = document.getElementById('saveStatus');
+                    const typed = inputEl.value.trim();
                     if (!typed) return;
-                    sendNotification(`${typed} confirmed their name for Surf & Turf Friendmas! 🍻`);
-                    wrap.innerHTML = `<p class="name-sent" id="sentMsg"></p>`;
-                    document.getElementById('sentMsg').textContent = `Got it, ${typed}! Mab has your name. 🎄`;
+
+                    statusEl.textContent = '';
+                    sendBtn.disabled = true;
+                    sendBtn.textContent = 'Saving...';
+
+                    try {
+                        await saveRsvpToSupabase({
+                            name: typed,
+                            note: '',
+                            source: 'open-link'
+                        });
+                        wrap.innerHTML = `<p class="name-sent" id="sentMsg"></p>`;
+                        document.getElementById('sentMsg').textContent = `Got it, ${typed}! Mab has your name. 🎄`;
+                    } catch (err) {
+                        sendBtn.disabled = false;
+                        sendBtn.textContent = 'Send';
+                        statusEl.textContent = err && err.message
+                            ? `Could not save: ${err.message}`
+                            : 'Could not save right now — please try again.';
+                    }
                 });
             }
         }
